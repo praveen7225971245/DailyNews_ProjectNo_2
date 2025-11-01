@@ -14,16 +14,20 @@ export default class News extends Component {
       pagesize: PropTypes.number,
       category: PropTypes.string,
     }
-
-    constructor(){
-        super();
+    capitalizeFirstLetter = (string) =>{
+          return string.charAt(0).toUpperCase() + string.slice(1);
+    }
+    constructor(props){
+        super(props);
         this.state = {
             articles: [],
             loading: false,
             page:1,
             totalResults:0
         }
+        document.title = `${this.capitalizeFirstLetter(this.props.category)} - NewsMonkey `;
     }
+    
     async updatenews(page = this.state.page){
         this.setState({loading:true});
         try {
@@ -66,7 +70,7 @@ export default class News extends Component {
    
     return (
      <div className='container-fluid px-4 my-3'>
-        <h1 className="text-center mb-4">NewsMonkey - Top Headlines</h1>
+        <h1 className="text-center mb-4">NewsMonkey - Top {this.capitalizeFirstLetter(this.props.category)} Headlines</h1>
         {this.state.loading && <Spinner />}
         <div className="row gy-4">
             {!this.state.loading && this.state.articles.map((element)=>{ 
